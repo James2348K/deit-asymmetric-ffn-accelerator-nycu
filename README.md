@@ -1,6 +1,6 @@
 # DeiT-Small Asymmetric Decoupled FFN Hardware Accelerator
 
-針對 Vision Transformer (**DeiT-Small**) 設計之動態稀疏剪枝與非對稱解耦前饋網路（FFN）硬體加速器（SystemVerilog RTL）。
+本專案為針對 Vision Transformer (**DeiT-Small**) 設計之動態稀疏剪枝與非對稱解耦前饋網路（FFN）硬體加速器**概念驗證（PoC，Proof of Concept）**，以 SystemVerilog RTL 實作，目前硬體驗證範圍界定於終端 **Block 11 之單一 Token（Class Token，維度 $D = 384 \rightarrow 1536 \rightarrow 384$）** 運算。
 
 ## 架構亮點與驗證成果
 - **解耦異質雙階引擎**：將密集運算的 **FFN1（64-PE 向量內積引擎）** 與動態稀疏的 **FFN2（8-PE 外積廣播引擎）** 解耦，搭配雙緩衝 **Ping-Pong SRAM** 與 **Temp SRAM** 跨神經元累積器。
@@ -19,3 +19,6 @@
 
 ## 快速模擬驗證
 請參閱 [`ARCHITECTURE.md`](./ARCHITECTURE.md) 內的 Icarus Verilog (`iverilog` / `vvp`) 編譯與模擬指令。
+
+## 驗證範圍與未來擴充
+目前 RTL 驗證聚焦於終端 Block 11 單一 Token（Class Token）之 FFN 管線與 FPGA 合成評估，尚未涵蓋前層全序列多 Token 連續傳遞與 Attention（MHSA）模組；後續規劃整合分塊注意力（MHSA）與 Top-k 動態 Token 剪枝，並實現與非對稱 FFN 之硬體動態共用及系統級驗證。
